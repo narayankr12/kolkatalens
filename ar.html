@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AR Experience — KolkataLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/ar.css"/>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Kolkata<span>Lens</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore AI</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="explore.html" class="btn-nav">Try AI Demo</a>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a><a href="explore.html">Explore AI</a>
+      <a href="map.html">Map</a><a href="quiz.html">Quiz</a>
+    </div>
+  </nav>
+
+  <main class="ar-page">
+    <!-- INTRO -->
+    <div id="arIntro" class="ar-intro">
+      <div class="ar-intro-content">
+        <div class="ar-intro-icon">🥽</div>
+        <p class="section-label">Augmented Reality</p>
+        <h1>See history <em>overlaid</em> on reality</h1>
+        <p class="ar-intro-sub">KolkataLens AR lets you point your camera at any monument and instantly see AI-powered stories, historical overlays, and time-travel reconstructions layered on the real world.</p>
+        <div class="ar-demo-notice">
+          <span>📱</span>
+          <p>This is an interactive AR simulator. On a real device, you'd use your live camera. Try clicking "Scan Monument" below to simulate the experience!</p>
+        </div>
+        <button class="btn-primary btn-large" id="startArBtn">🎯 Start AR Simulator</button>
+      </div>
+    </div>
+
+    <!-- AR SIMULATOR -->
+    <div id="arSimulator" class="ar-simulator" style="display:none">
+      <!-- Simulated camera feed -->
+      <div class="ar-viewport" id="arViewport">
+        <!-- Animated background simulating camera -->
+        <div class="ar-camera-bg" id="arCameraBg">
+          <div class="ar-scene" id="arScene">
+            <div class="ar-monument-display" id="arMonumentDisplay">
+              <div class="monument-3d" id="monument3d">🏛️</div>
+            </div>
+          </div>
+          <!-- Scan grid overlay -->
+          <div class="ar-grid"></div>
+          <!-- Corner brackets -->
+          <div class="ar-bracket tl"></div>
+          <div class="ar-bracket tr"></div>
+          <div class="ar-bracket bl"></div>
+          <div class="ar-bracket br"></div>
+        </div>
+
+        <!-- AR HUD overlays -->
+        <div class="ar-hud-top">
+          <div class="ar-hud-badge" id="arSiteBadge">
+            <span class="ar-pulse"></span> Scanning...
+          </div>
+          <div class="ar-hud-mode" id="arModeLabel">HISTORY MODE</div>
+        </div>
+
+        <!-- AR Info overlay (appears after scan) -->
+        <div class="ar-info-overlay" id="arInfoOverlay" style="display:none">
+          <div class="ar-info-header">
+            <span class="ar-info-icon" id="arInfoIcon">🏯</span>
+            <div>
+              <div class="ar-info-name" id="arInfoName">Hampi Ruins</div>
+              <div class="ar-info-loc" id="arInfoLoc">Karnataka • Vijayanagara Empire</div>
+            </div>
+            <span class="ar-detected-badge">✓ Identified</span>
+          </div>
+          <div class="ar-info-text" id="arInfoText">
+            Generating story...
+          </div>
+          <div class="ar-info-actions">
+            <button class="ar-action-btn" id="arListenBtn">🔊 Listen</button>
+            <button class="ar-action-btn" id="arTimeBtn">⏳ Time Travel</button>
+            <button class="ar-action-btn active" id="arLangBtn">🌐 EN</button>
+          </div>
+        </div>
+
+        <!-- Floating AR tags (appear after scan) -->
+        <div class="ar-floating-tags" id="arFloatingTags" style="display:none">
+          <div class="ar-tag" style="top:25%;left:15%;animation-delay:0s">
+            <div class="ar-tag-dot"></div>
+            <div class="ar-tag-label" id="tag1">14th Century CE</div>
+          </div>
+          <div class="ar-tag" style="top:40%;right:10%;animation-delay:0.3s">
+            <div class="ar-tag-dot"></div>
+            <div class="ar-tag-label" id="tag2">UNESCO Site</div>
+          </div>
+          <div class="ar-tag" style="bottom:35%;left:20%;animation-delay:0.6s">
+            <div class="ar-tag-dot"></div>
+            <div class="ar-tag-label" id="tag3">Vijayanagara Empire</div>
+          </div>
+        </div>
+
+        <!-- Scan animation -->
+        <div class="ar-scan-line" id="arScanLine"></div>
+
+        <!-- Bottom controls -->
+        <div class="ar-controls">
+          <div class="ar-site-thumbs" id="arSiteThumbs">
+            <button class="ar-thumb active" data-site="hampi" title="Hampi">🏯</button>
+            <button class="ar-thumb" data-site="taj" title="Taj Mahal">🕌</button>
+            <button class="ar-thumb" data-site="ajanta" title="Ajanta">🪨</button>
+            <button class="ar-thumb" data-site="varanasi" title="Varanasi">🪔</button>
+            <button class="ar-thumb" data-site="konark" title="Konark">☀️</button>
+            <button class="ar-thumb" data-site="mysore" title="Mysore">👑</button>
+          </div>
+          <button class="ar-scan-btn" id="arScanBtn">
+            <span class="ar-scan-ring"></span>
+            <span class="ar-scan-inner">SCAN</span>
+          </button>
+          <div class="ar-mode-thumbs">
+            <button class="ar-mode-mini active" data-mode="history" title="History">📜</button>
+            <button class="ar-mode-mini" data-mode="mythology" title="Myth">🔱</button>
+            <button class="ar-mode-mini" data-mode="timetravel" title="Time Travel">⏳</button>
+            <button class="ar-mode-mini" data-mode="architecture" title="Architecture">🏗️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES BELOW -->
+    <div class="ar-features-section">
+      <div class="section-inner">
+        <p class="section-label" style="text-align:center">How AR Works</p>
+        <h2 class="section-title" style="text-align:center">Your phone becomes a <em>time machine</em></h2>
+        <div class="ar-features-grid">
+          <div class="ar-feat" data-aos>
+            <div class="ar-feat-num">01</div>
+            <h3>Point & Identify</h3>
+            <p>Our computer vision model identifies the monument in milliseconds — no QR codes, no searching.</p>
+          </div>
+          <div class="ar-feat" data-aos data-aos-delay="80">
+            <div class="ar-feat-num">02</div>
+            <h3>AI Generates Story</h3>
+            <p>Claude API instantly creates a rich, contextual narrative — history, myths, architecture — in your chosen language.</p>
+          </div>
+          <div class="ar-feat" data-aos data-aos-delay="160">
+            <div class="ar-feat-num">03</div>
+            <h3>AR Overlays Appear</h3>
+            <p>Labels, timelines, ghostly reconstructions of the past, and floating info cards layer over the real structure you see.</p>
+          </div>
+          <div class="ar-feat" data-aos data-aos-delay="240">
+            <div class="ar-feat-num">04</div>
+            <h3>Explore & Ask</h3>
+            <p>Tap any overlay to go deeper. Ask questions in natural language. Switch between History, Mythology, and Time Travel modes.</p>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:3rem">
+          <a href="explore.html" class="btn-primary btn-large">✨ Try AI Stories Instead</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/ar.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

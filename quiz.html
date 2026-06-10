@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heritage Quiz — KolkataLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/quiz.css"/>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Kolkata<span>Lens</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore AI</a></li>
+        <li><a href="map.html">Heritage Map</a></li>
+        <li><a href="quiz.html" style="color:var(--gold)">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="explore.html" class="btn-nav">Try AI Demo</a>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore AI</a>
+      <a href="map.html">Map</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+
+  <main class="quiz-page">
+
+    <!-- INTRO SCREEN -->
+    <div id="introScreen" class="quiz-screen active">
+      <div class="quiz-intro-content">
+        <div class="quiz-trophy">🏆</div>
+        <h1>Heritage <em>Quiz</em></h1>
+        <p>Test your knowledge of Kolkata's incredible cultural heritage. 15 questions across history, mythology, architecture, and legends.</p>
+        <div class="quiz-difficulty">
+          <p class="section-label" style="margin-bottom:0.75rem">Choose difficulty</p>
+          <div class="diff-btns">
+            <button class="diff-btn active" data-diff="easy">🟢 Easy</button>
+            <button class="diff-btn" data-diff="medium">🟡 Medium</button>
+            <button class="diff-btn" data-diff="hard">🔴 Hard</button>
+          </div>
+        </div>
+        <div class="quiz-category">
+          <p class="section-label" style="margin-bottom:0.75rem">Topic</p>
+          <div class="cat-btns">
+            <button class="cat-btn active" data-cat="all">All Topics</button>
+            <button class="cat-btn" data-cat="history">📜 History</button>
+            <button class="cat-btn" data-cat="architecture">🏗️ Architecture</button>
+            <button class="cat-btn" data-cat="culture">🎭 Culture</button>
+          </div>
+        </div>
+        <button class="btn-primary btn-large" id="startQuizBtn" style="margin-top:2rem">
+          🎯 Start Quiz
+        </button>
+        <div class="high-score-display" id="highScoreDisplay"></div>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen" class="quiz-screen">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="progressFill"></div>
+      </div>
+      <div class="quiz-meta">
+        <span id="questionCounter">Question 1/15</span>
+        <span id="quizScore">Score: 0</span>
+        <span id="quizTimer" class="quiz-timer">⏱ 20s</span>
+      </div>
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-category-badge" id="qCatBadge">History</div>
+        <div class="quiz-site-icon" id="qSiteIcon">🏛️</div>
+        <h2 class="quiz-question" id="quizQuestion">Loading question...</h2>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" style="display:none"></div>
+        <button class="btn-primary" id="nextBtn" style="display:none;margin-top:1.5rem;align-self:flex-start">
+          Next Question →
+        </button>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="resultScreen" class="quiz-screen">
+      <div class="result-content">
+        <div class="result-trophy" id="resultTrophy">🏆</div>
+        <h2 class="result-title" id="resultTitle">Incredible!</h2>
+        <p class="result-sub" id="resultSub">You're a Heritage Master!</p>
+        <div class="result-score-circle">
+          <div class="score-num" id="finalScore">0</div>
+          <div class="score-total" id="finalTotal">/15</div>
+        </div>
+        <div class="result-stats">
+          <div class="result-stat"><span class="rs-num" id="rsCorrect">0</span><span class="rs-label">Correct</span></div>
+          <div class="result-stat"><span class="rs-num" id="rsWrong">0</span><span class="rs-label">Wrong</span></div>
+          <div class="result-stat"><span class="rs-num" id="rsTime">0s</span><span class="rs-label">Avg Time</span></div>
+          <div class="result-stat"><span class="rs-num" id="rsStreak">0</span><span class="rs-label">Best Streak</span></div>
+        </div>
+        <div class="result-achievements" id="resultAchievements"></div>
+        <div class="result-actions">
+          <button class="btn-primary btn-large" id="playAgainBtn">🔄 Play Again</button>
+          <a href="explore.html" class="btn-ghost btn-large">✨ Explore AI Stories</a>
+        </div>
+        <div class="result-review" id="resultReview">
+          <p class="section-label" style="margin-bottom:1rem">Review Your Answers</p>
+          <div id="reviewItems"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/quiz.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

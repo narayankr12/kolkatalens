@@ -1,0 +1,256 @@
+.about-hero {
+  min-height: 55vh; display: flex; align-items: center; justify-content: center;
+  text-align: center; position: relative; overflow: hidden; padding: 5rem 2rem;
+}
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  height: 600px; /* Adjust height as needed */
+  display: flex;
+  align-items: center;
+}
+
+.hero-gallery {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 15px;
+  padding: 20px;
+  z-index: 0;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease-out;
+  /* Creates the blending effect on edges */
+  mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+  border-radius: 8px;
+}
+
+.hero-img:hover {
+  transform: translateY(-10px) scale(1.05);
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Ensure content sits above the images */
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-left: 50px;
+}
+
+.about-hero-bg {
+  position: absolute; 
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(180,100,20,0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+.about-hero-content { position: relative; z-index: 1; max-width: 700px; }
+.about-hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1;
+  margin: 0.75rem 0 1.25rem;
+}
+.about-hero-content h1 em { font-style: italic; color: var(--gold); }
+.about-hero-sub {
+  font-size: 1.1rem; color: var(--text2); line-height: 1.75; font-weight: 300;
+}
+
+/* MISSION */
+.mission-section {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 20px;
+}
+
+/* Background Image styling */
+.mission-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('../photo/photo9.jpg'); /* ADD YOUR IMAGE PATH */
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3; /* Makes the text readable */
+  z-index: 0;
+}
+
+.mission-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.mission-text { margin-bottom: 3rem; max-width: 600px; }
+
+/* Grid for the 4 stats at the bottom */
+.mission-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.mission-stat {
+  background: rgba(0,0,0,0); /* Semi-transparent box */
+  border: 0.5px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.mission-stat:hover {
+  transform: translateY(-10px);
+  background: rgba(180, 100, 20, 0.2);
+  cursor: pointer;
+}
+
+.ms-num {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.ms-label { font-size: 0.9rem; color: #fff; }
+/* PROBLEM */
+.problem-section {
+  background: rgba(245,200,100,0.025);
+  border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);
+  padding: 6rem 2rem;
+}
+.problem-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1.25rem; margin-top: 2.5rem;
+}
+.problem-card {
+  background: var(--bg2); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.problem-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.problem-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.problem-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;
+}
+.problem-card p { font-size: 0.875rem; color: var(--text2); line-height: 1.65; font-weight: 300; }
+
+/* SOLUTION */
+.solution-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+.solution-item {
+  background: var(--bg2); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem 1.75rem;
+  display: flex; gap: 1.25rem; align-items: flex-start;
+  transition: border-color 0.2s;
+}
+.solution-item:hover { border-color: var(--border2); }
+.sol-icon {
+  font-size: 1.75rem; width: 52px; height: 52px;
+  background: rgba(245,200,100,0.07); border: 0.5px solid var(--border2);
+  border-radius: var(--radius-sm); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+}
+.solution-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem;
+}
+.solution-item p { font-size: 0.875rem; color: var(--text2); line-height: 1.65; font-weight: 300; }
+
+/* TECH */
+.tech-section {
+  background: var(--bg2); border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border); padding: 6rem 2rem;
+}
+.tech-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-top: 2.5rem;
+}
+.tech-card {
+  background: var(--bg3); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.tech-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.tech-logo { font-size: 2rem; margin-bottom: 0.75rem; }
+.tech-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+.tech-role { font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+.tech-desc { font-size: 0.82rem; color: var(--text2); line-height: 1.6; font-weight: 300; }
+
+/* TEAM */
+.team-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1.25rem; margin-top: 2.5rem;
+}
+.team-card {
+  background: var(--bg2); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem 1.5rem;
+  text-align: center; transition: border-color 0.2s, transform 0.2s;
+}
+.team-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.team-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  margin: 0 auto 1rem; display: flex; align-items: center;
+  justify-content: center; font-size: 2rem;
+}
+.team-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.2rem; }
+.team-role { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem; }
+.team-bio { font-size: 0.82rem; color: var(--text2); line-height: 1.65; font-weight: 300; margin-bottom: 1rem; }
+.team-skills { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+.skill-tag {
+  font-size: 0.7rem; background: rgba(245,200,100,0.08);
+  border: 0.5px solid var(--border2); color: var(--gold);
+  padding: 2px 8px; border-radius: 100px; font-weight: 500;
+}
+
+/* HACKATHON */
+.hackathon-section {
+  padding: 6rem 2rem; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(180,100,20,0.12) 0%, transparent 70%);
+}
+.hackathon-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+.hackathon-badge {
+  display: inline-block; background: rgba(245,200,100,0.1);
+  border: 0.5px solid var(--gold); color: var(--gold);
+  font-size: 0.78rem; font-weight: 500; padding: 0.4rem 1.1rem;
+  border-radius: 100px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem;
+}
+.hackathon-inner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; margin-bottom: 1.25rem;
+}
+.hackathon-inner h2 em { font-style: italic; color: var(--gold); }
+.hackathon-inner > p {
+  color: var(--text2); font-size: 0.95rem; line-height: 1.75; font-weight: 300; margin-bottom: 2rem;
+}
+.hackathon-points { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+.hack-point {
+  background: var(--bg2); border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1rem 1.25rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+  font-size: 0.875rem; color: var(--text2); line-height: 1.65;
+}
+.hack-icon { font-size: 1.25rem; flex-shrink: 0; }
+.hack-point strong { color: var(--text); }
+
+@media (max-width: 1024px) {
+  .tech-grid { grid-template-columns: repeat(2,1fr); }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .about-mission-grid { grid-template-columns: 1fr; }
+  .problem-grid { grid-template-columns: repeat(2,1fr); }
+  .tech-grid { grid-template-columns: repeat(2,1fr); }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 500px) {
+  .problem-grid { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heritage Map — KolkataLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/map.css"/>
+  <style>
+    #realMap { width:100%; height:560px; border-radius: var(--radius); }
+    .leaflet-popup-content-wrapper {
+      background: #1a1005 !important; border: 1px solid #f5c864 !important;
+      color: #f5ede0 !important; border-radius: 10px !important;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+    }
+    .leaflet-popup-tip { background: #1a1005 !important; }
+    .leaflet-popup-content { margin: 14px 18px !important; }
+    .popup-tag {
+      font-size: 0.68rem; background: rgba(245,200,100,0.15);
+      color: #f5c864; padding: 3px 8px; border-radius: 100px;
+      font-weight: 500; margin-bottom: 6px; display: inline-block;
+    }
+    .popup-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; }
+    .popup-loc { font-size: 0.78rem; color: rgba(245,237,224,0.5); margin-bottom: 8px; }
+    .popup-desc { font-size: 0.82rem; color: rgba(245,237,224,0.75); line-height: 1.55; margin-bottom: 10px; }
+    .popup-btn {
+      display: inline-block; background: #f5c864; color: #0a0704;
+      padding: 5px 14px; border-radius: 100px; font-size: 0.78rem;
+      font-weight: 500; text-decoration: none; cursor: pointer; border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .leaflet-control-zoom a { background: #1a1005 !important; color: #f5c864 !important; border-color: #3a2a0a !important; }
+    .leaflet-control-attribution { background: rgba(10,7,4,0.8) !important; color: rgba(245,237,224,0.4) !important; }
+    .leaflet-control-attribution a { color: rgba(245,200,100,0.6) !important; }
+    .kl-tooltip {
+      background: #1a1005 !important; border: 1px solid #f5c864 !important;
+      color: #f5ede0 !important; border-radius: 8px !important;
+      padding: 6px 12px !important; font-family: 'DM Sans', sans-serif !important;
+      font-size: 0.82rem !important; box-shadow: 0 4px 20px rgba(0,0,0,0.5) !important;
+      white-space: nowrap; line-height: 1.5;
+    }
+    .kl-tooltip::before { border-top-color: #f5c864 !important; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Kolkata<span>Lens</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore AI</a></li>
+        <li><a href="map.html" style="color:var(--gold)">Heritage Map</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="explore.html" class="btn-nav">Try AI Demo</a>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore AI</a>
+      <a href="quiz.html">Quiz</a>
+    </div>
+  </nav>
+
+  <main class="map-page">
+    <div class="map-header">
+      <div>
+        <p class="section-label">Kolkata Heritage Coverage</p>
+        <h1>Kolkata Heritage <em>Map</em></h1>
+        <p class="map-sub">Explore 150+ heritage sites across the City of Joy. Click any pin to learn more.</p>
+      </div>
+      <div class="map-filters">
+        <button class="filter-btn active" data-filter="all">All Sites</button>
+        <button class="filter-btn" data-filter="temple">Temples</button>
+        <button class="filter-btn" data-filter="colonial">Colonial</button>
+        <button class="filter-btn" data-filter="culture">Culture</button>
+        <button class="filter-btn" data-filter="bridge">Bridges</button>
+      </div>
+    </div>
+
+    <div class="map-layout">
+      <!-- REAL LEAFLET MAP -->
+      <div class="map-container" id="mapContainer">
+        <div id="realMap"></div>
+      </div>
+
+      <!-- SITE INFO PANEL -->
+      <div class="map-sidebar">
+        <div class="map-info-card" id="mapInfoCard">
+          <div class="map-info-placeholder">
+            <div style="font-size:2.5rem;margin-bottom:1rem">🗺️</div>
+            <p>Click any <span style="color:var(--gold)">pin</span> on the Kolkata map to explore that heritage site</p>
+            <p style="font-size:0.78rem;color:var(--text3);margin-top:0.5rem">12 featured sites · 150+ total across Kolkata</p>
+          </div>
+        </div>
+
+        <div class="map-stats-grid">
+          <div class="map-stat-card">
+            <div class="map-stat-num">5</div>
+            <div class="map-stat-label">UNESCO Nominated</div>
+          </div>
+          <div class="map-stat-card">
+            <div class="map-stat-num">150+</div>
+            <div class="map-stat-label">Heritage Sites</div>
+          </div>
+          <div class="map-stat-card">
+            <div class="map-stat-num">300+</div>
+            <div class="map-stat-label">Years of History</div>
+          </div>
+          <div class="map-stat-card">
+            <div class="map-stat-num">500+</div>
+            <div class="map-stat-label">AI Stories</div>
+          </div>
+        </div>
+
+        <div class="map-site-list">
+          <p class="section-label" style="margin-bottom:0.75rem">All Featured Sites</p>
+          <div id="siteListItems"></div>
+        </div>
+      </div>
+    </div>
+    <!-- TRAVEL PLANNER SECTION -->
+    <div class="travel-planner" id="travelPlanner">
+      <div class="tp-header">
+        <div class="tp-title-row">
+          <span class="tp-icon">✈️</span>
+          <div>
+            <h2 class="tp-title">Plan Your Journey to Kolkata</h2>
+            <p class="tp-sub">Enter your location — get distance, travel options & visa info</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp-form">
+        <div class="tp-inputs">
+          <div class="tp-field">
+            <label class="tp-label">📍 Your Location (City, Country)</label>
+            <input type="text" id="tpOrigin" class="tp-input" placeholder="e.g. London, UK  or  New York, USA  or  Tokyo, Japan"/>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label">🏛️ Destination Heritage Site</label>
+            <select id="tpDestSite" class="tp-input">
+              <option value="">— Select a Heritage Site —</option>
+            </select>
+          </div>
+          <button class="tp-btn" id="tpSearchBtn" onclick="runTravelPlanner()">
+            <span id="tpBtnText">🔍 Get Travel Plan</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tp-results" id="tpResults" style="display:none">
+        <div class="tp-cards" id="tpCards"></div>
+        <div class="tp-visa-box" id="tpVisaBox"></div>
+        <div class="tp-note" id="tpNote"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+  const SITES_MAP = [
+    { key:'victoria',  name:'Victoria Memorial',      loc:'Maidan, Kolkata',          tag:'British Raj Era',     type:'colonial', icon:'🏛️', lat:22.5448, lng:88.3426, desc:'A magnificent white marble palace built 1906–1921, dedicated to Queen Victoria. Now houses a museum of colonial art and Kolkata\'s history.' },
+    { key:'howrah',    name:'Howrah Bridge',           loc:'Howrah–Kolkata',           tag:'Engineering Marvel',  type:'bridge',   icon:'🌉', lat:22.5851, lng:88.3468, desc:'Iconic cantilever truss bridge built without a single nut or bolt — 26,500 tonnes of riveted high-tensile steel spanning the Hooghly.' },
+    { key:'marble_palace', name:'Marble Palace',      loc:'Muktaram Babu St, N Kolkata', tag:'Zamindar Heritage', type:'colonial', icon:'🏰', lat:22.5833, lng:88.3583, desc:'Built in 1835 by Raja Rajendra Mullick. A neoclassical mansion with marble floors, European sculptures, and a private zoo. Still inhabited by the Mullick family.' },
+    { key:'kalighat',  name:'Kalighat Temple',        loc:'Kalighat, South Kolkata',  tag:'Shakti Peetha',       type:'temple',   icon:'🛕', lat:22.5194, lng:88.3432, desc:'One of 51 Shakti Peethas, this ancient temple of Goddess Kali gave Kolkata its name. A spiritual heart of the city for centuries.' },
+    { key:'indian_coffee_house', name:'Indian Coffee House', loc:'College Street, Kolkata', tag:'Intellectual Heritage', type:'culture', icon:'☕', lat:22.5786, lng:88.3636, desc:'Since 1942, the intellectual soul of Kolkata. Satyajit Ray, Mrinal Sen, and Bengal\'s greatest minds debated art and revolution over coffee here.' },
+    { key:'dakshineswar', name:'Dakshineswar Kali Temple', loc:'Dakshineswar, N Kolkata', tag:'Ramakrishna Legacy', type:'temple', icon:'⛩️', lat:22.6550, lng:88.3578, desc:'Built in 1855 by Rani Rashmoni. The spiritual home of Sri Ramakrishna Paramahansa, built in the stunning Navaratna (nine-tower) style on the Hooghly.' },
+    { key:'college_street', name:'College Street (Boi Para)', loc:'Central Kolkata', tag:'Book Culture',         type:'culture',  icon:'📚', lat:22.5793, lng:88.3640, desc:'One of the world\'s largest book markets. \"Boi Para\" (Book Quarter) has drawn students, scholars, and bibliophiles for over 150 years.' },
+    { key:'jorasanko', name:'Jorasanko Thakurbari',   loc:'North Kolkata',            tag:"Tagore's Home",       type:'culture',  icon:'✍️', lat:22.5878, lng:88.3601, desc:'Birthplace of Rabindranath Tagore, Asia\'s first Nobel Laureate. Now houses Rabindra Bharati University and a remarkable museum.' },
+    { key:'st_pauls',  name:"St. Paul's Cathedral",   loc:'Cathedral Road, Kolkata',  tag:'Gothic Architecture', type:'colonial', icon:'⛪', lat:22.5474, lng:88.3441, desc:'Built 1839–1847. Houses the largest stained glass windows in Asia. A Gothic masterpiece that survived the 1897 earthquake.' },
+    { key:'park_street', name:'Park Street',          loc:'Central Kolkata',          tag:'Cultural Hub',        type:'culture',  icon:'🎭', lat:22.5527, lng:88.3519, desc:'Kolkata\'s cultural heartbeat — home to Flury\'s, Trinca\'s, Mocambo, the South Park Street Cemetery (1767), and legendary Christmas celebrations.' },
+    { key:'tram',      name:'Kolkata Trams (WBTC)',   loc:'Esplanade, Kolkata',       tag:'Living Heritage',     type:'culture',  icon:'🚃', lat:22.5638, lng:88.3481, desc:'Electric trams since 1902 — the only city in India still running trams. A living symbol of Kolkata\'s soul, now lovingly preserved.' },
+    { key:'kumartuli', name:'Kumartuli',              loc:'North Kolkata',            tag:'Artisan Quarter',     type:'culture',  icon:'🎨', lat:22.5960, lng:88.3680, desc:'400-year-old tradition of crafting Goddess Durga idols from Ganges clay. The beating cultural heart of Durga Puja, known worldwide.' },
+    { key:'eden',      name:'Eden Gardens',           loc:'Maidan, Kolkata',          tag:'Historic Ground',     type:'culture',  icon:'🏏', lat:22.5646, lng:88.3430, desc:'Established 1864, one of the world\'s oldest cricket grounds. Kolkata Knight Riders\' fortress and a landmark of the Maidan.' },
+    { key:'belur',     name:'Belur Math',             loc:'Howrah',                   tag:'Ramakrishna Mission', type:'temple',   icon:'🕌', lat:22.6258, lng:88.3603, desc:'Headquarters of the Ramakrishna Mission, founded by Swami Vivekananda in 1899. A unique temple blending Hindu, Islamic, and Christian architecture.' },
+    { key:'nakhoda',   name:'Nakhoda Mosque',        loc:'Chitpur, North Kolkata',   tag:'Mughal Heritage',     type:'culture',  icon:'🕌', lat:22.5800, lng:88.3596, desc:'Kolkata\'s largest mosque, built in 1926. Inspired by Akbar\'s tomb at Sikandra, it can accommodate over 10,000 worshippers.' },
+  ];
+
+  const TYPE_COLORS = {
+    temple:  '#f5c864',
+    colonial:'#9b87f5',
+    culture: '#e87d4a',
+    bridge:  '#5db8e8'
+  };
+
+  // Dark tile layer
+  const map = L.map('realMap', {
+    center: [22.5726, 88.3639],
+    zoom: 13,
+    zoomControl: true,
+    scrollWheelZoom: true
+  });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
+    subdomains: 'abcd', maxZoom: 19
+  }).addTo(map);
+
+  // River Hooghly highlight
+  const hooghly = L.polyline([
+    [22.66,88.353],[22.655,88.354],[22.645,88.355],[22.635,88.357],
+    [22.625,88.359],[22.615,88.358],[22.605,88.356],[22.595,88.352],
+    [22.585,88.347],[22.575,88.344],[22.565,88.342],[22.555,88.342],
+    [22.545,88.340],[22.535,88.338],[22.525,88.335],[22.515,88.332],
+    [22.505,88.330],[22.495,88.328]
+  ], { color:'#4a90d9', weight:6, opacity:0.35, smoothFactor:1 }).addTo(map);
+
+  let markers = [];
+  let currentFilter = 'all';
+
+  function makeIcon(type) {
+    const color = TYPE_COLORS[type] || '#f5c864';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40">
+      <circle cx="16" cy="16" r="15" fill="${color}" opacity="0.25"/>
+      <circle cx="16" cy="16" r="9" fill="${color}"/>
+      <line x1="16" y1="25" x2="16" y2="38" stroke="${color}" stroke-width="2.5" opacity="0.6"/>
+    </svg>`;
+    return L.divIcon({
+      html: svg, className: '', iconSize: [32, 40], iconAnchor: [16, 38], popupAnchor: [0, -40]
+    });
+  }
+
+  function updateSidebarCard(site) {
+    const color = TYPE_COLORS[site.type] || '#f5c864';
+    document.getElementById('mapInfoCard').innerHTML = `
+      <div class="map-info-content visible">
+        <div class="map-info-img" style="background:linear-gradient(135deg,#1a1005,${color}22);font-size:3rem;display:flex;align-items:center;justify-content:center;height:100px">${site.icon}</div>
+        <div class="map-info-body">
+          <div class="map-info-tag">${site.tag}</div>
+          <div class="map-info-name">${site.name}</div>
+          <div class="map-info-loc">📍 ${site.loc}</div>
+          <div class="map-info-desc">${site.desc}</div>
+          <div class="map-info-actions">
+            <a href="explore.html?site=${site.key}" class="map-info-btn">✨ AI Story</a>
+            <button class="map-info-btn ghost" onclick="map.setView([${site.lat},${site.lng}],16)">📍 Zoom In</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  SITES_MAP.forEach(site => {
+    const marker = L.marker([site.lat, site.lng], { icon: makeIcon(site.type) })
+      .addTo(map)
+      .bindPopup(`
+        <div class="popup-tag">${site.tag}</div>
+        <div class="popup-name">${site.icon} ${site.name}</div>
+        <div class="popup-loc">📍 ${site.loc}</div>
+        <div class="popup-desc">${site.desc}</div>
+        <a href="explore.html?site=${site.key}" class="popup-btn">✨ AI Story</a>
+      `, { maxWidth: 260 })
+      .bindTooltip(`<span style="font-weight:600">${site.icon} ${site.name}</span><br><span style="font-size:0.75rem;opacity:0.7">${site.tag}</span>`, {
+        direction: 'top', offset: [0, -38],
+        className: 'kl-tooltip'
+      });
+    marker._siteType = site.type;
+    marker._siteData = site;
+    marker.on('click', () => updateSidebarCard(site));
+    markers.push(marker);
+  });
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      markers.forEach(m => {
+        if (currentFilter === 'all' || m._siteType === currentFilter) {
+          m.addTo(map);
+        } else {
+          map.removeLayer(m);
+        }
+      });
+    });
+  });
+
+  // Site list in sidebar
+  const listEl = document.getElementById('siteListItems');
+  SITES_MAP.forEach(site => {
+    const div = document.createElement('div');
+    div.className = 'site-list-item';
+    div.innerHTML = `<span class="item-emoji">${site.icon}</span><span class="item-name">${site.name}</span><span class="item-region">${site.loc.split(',')[0]}</span>`;
+    div.addEventListener('click', () => {
+      map.setView([site.lat, site.lng], 16);
+      updateSidebarCard(site);
+    });
+    listEl.appendChild(div);
+  });
+  </script>
+  <script>
+  // ── TRAVEL PLANNER ──────────────────────────────────────────────────────────
+
+  // Populate destination dropdown
+  const tpSelect = document.getElementById('tpDestSite');
+  SITES_MAP.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.key;
+    opt.textContent = s.icon + ' ' + s.name;
+    tpSelect.appendChild(opt);
+  });
+
+  // Rough distance calc (Haversine)
+  function haversine(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+
+  // City coords database (major world cities)
+  const CITIES = {
+    'london':       [51.5074, -0.1278],  'new york':     [40.7128, -74.0060],
+    'new york city':[40.7128, -74.0060], 'nyc':          [40.7128, -74.0060],
+    'paris':        [48.8566, 2.3522],   'tokyo':        [35.6762, 139.6503],
+    'dubai':        [25.2048, 55.2708],  'singapore':    [1.3521, 103.8198],
+    'sydney':       [-33.8688, 151.2093],'toronto':      [43.6532, -79.3832],
+    'berlin':       [52.5200, 13.4050],  'moscow':       [55.7558, 37.6176],
+    'beijing':      [39.9042, 116.4074], 'shanghai':     [31.2304, 121.4737],
+    'bangkok':      [13.7563, 100.5018], 'kuala lumpur': [3.1390, 101.6869],
+    'jakarta':      [-6.2088, 106.8456], 'mumbai':       [19.0760, 72.8777],
+    'delhi':        [28.6139, 77.2090],  'new delhi':    [28.6139, 77.2090],
+    'bangalore':    [12.9716, 77.5946],  'bengaluru':    [12.9716, 77.5946],
+    'chennai':      [13.0827, 80.2707],  'hyderabad':    [17.3850, 78.4867],
+    'pune':         [18.5204, 73.8567],  'ahmedabad':    [23.0225, 72.5714],
+    'kolkata':      [22.5726, 88.3639],  'calcutta':     [22.5726, 88.3639],
+    'dhaka':        [23.8103, 90.4125],  'kathmandu':    [27.7172, 85.3240],
+    'colombo':      [6.9271, 79.8612],   'karachi':      [24.8607, 67.0011],
+    'lahore':       [31.5204, 74.3587],  'islamabad':    [33.6844, 73.0479],
+    'istanbul':     [41.0082, 28.9784],  'cairo':        [30.0444, 31.2357],
+    'nairobi':      [-1.2921, 36.8219],  'johannesburg': [-26.2041, 28.0473],
+    'rio de janeiro':[-22.9068,-43.1729],'buenos aires': [-34.6037,-58.3816],
+    'los angeles':  [34.0522,-118.2437], 'chicago':      [41.8781,-87.6298],
+    'san francisco':[37.7749,-122.4194], 'houston':      [29.7604,-95.3698],
+    'washington':   [38.9072,-77.0369],  'amsterdam':    [52.3676, 4.9041],
+    'rome':         [41.9028, 12.4964],  'madrid':       [40.4168, -3.7038],
+    'barcelona':    [41.3851, 2.1734],   'vienna':       [48.2082, 16.3738],
+    'zurich':       [47.3769, 8.5417],   'stockholm':    [59.3293, 18.0686],
+    'oslo':         [59.9139, 10.7522],  'copenhagen':   [55.6761, 12.5683],
+    'seoul':        [37.5665, 126.9780], 'hong kong':    [22.3193, 114.1694],
+    'taipei':       [25.0330, 121.5654], 'manila':       [14.5995, 120.9842],
+    'ho chi minh':  [10.8231, 106.6297], 'hanoi':        [21.0285, 105.8542],
+    'auckland':     [-36.8509, 174.7645],'cape town':    [-33.9249, 18.4241],
+    'accra':        [5.6037, -0.1870],   'lagos':        [6.5244, 3.3792],
+    'addis ababa':  [8.9806, 38.7578],   'riyadh':       [24.7136, 46.6753],
+    'abu dhabi':    [24.4539, 54.3773],  'doha':         [25.2854, 51.5310],
+    'kuwait city':  [29.3759, 47.9774],  'tehran':       [35.6892, 51.3890],
+    'baghdad':      [33.3152, 44.3661],  'amman':        [31.9454, 35.9284],
+    'beirut':       [33.8886, 35.4955],  'tel aviv':     [32.0853, 34.7818],
+    'athens':       [37.9838, 23.7275],  'warsaw':       [52.2297, 21.0122],
+    'prague':       [50.0755, 14.4378],  'budapest':     [47.4979, 19.0402],
+    'bucharest':    [44.4268, 26.1025],  'kyiv':         [50.4501, 30.5234],
+    'minsk':        [53.9045, 27.5615],  'baku':         [40.4093, 49.8671],
+    'tbilisi':      [41.6938, 44.8015],  'tashkent':     [41.2995, 69.2401],
+    'almaty':       [43.2220, 76.8512],  'dhaka':        [23.8103, 90.4125],
+    'yangon':       [16.8661, 96.1951],  'phnom penh':   [11.5564, 104.9282],
+    'vientiane':    [17.9757, 102.6331], 'ulaanbaatar':  [47.8864, 106.9057],
+  };
+
+  function findCityCoords(input) {
+    const lower = input.toLowerCase().trim();
+    // Direct match
+    if (CITIES[lower]) return CITIES[lower];
+    // Partial match
+    for (const [city, coords] of Object.entries(CITIES)) {
+      if (lower.includes(city) || city.includes(lower)) return coords;
+    }
+    // Try first word
+    const firstWord = lower.split(/[,\s]/)[0];
+    for (const [city, coords] of Object.entries(CITIES)) {
+      if (city.startsWith(firstWord) || firstWord === city) return coords;
+    }
+    return null;
+  }
+
+  function getVisaInfo(origin) {
+    const lower = origin.toLowerCase();
+    // Countries with e-Visa / Visa on Arrival
+    const eVisa = ['usa','united states','uk','united kingdom','canada','australia','germany',
+      'france','italy','spain','japan','south korea','singapore','malaysia','thailand',
+      'uae','saudi arabia','qatar','bahrain','kuwait','oman','brazil','argentina',
+      'new zealand','sweden','norway','denmark','finland','netherlands','belgium','switzerland',
+      'austria','portugal','poland','czech','hungary','romania','greece','israel',
+      'hong kong','taiwan','mexico'];
+    const visaFree = ['nepal','bhutan','maldives','mauritius','seychelles'];
+    const visaRequired = ['pakistan','bangladesh','china','nigeria','ghana','ethiopia','kenya',
+      'egypt','iraq','iran','syria','afghanistan','myanmar','cambodia'];
+
+    let category = 'e-visa';
+    for (const c of visaFree) { if (lower.includes(c)) { category = 'free'; break; } }
+    for (const c of visaRequired) { if (lower.includes(c)) { category = 'required'; break; } }
+
+    // Check Indian nationals
+    if (lower.includes('india') || lower.includes('mumbai') || lower.includes('delhi') ||
+        lower.includes('bangalore') || lower.includes('chennai') || lower.includes('hyderabad') ||
+        lower.includes('pune') || lower.includes('ahmedabad')) {
+      return {
+        type: 'Domestic', color: 'good',
+        required: 'No visa needed',
+        duration: 'No restriction',
+        validity: 'Indian ID / Passport',
+        cost: 'Free',
+        note: 'Domestic travel — Aadhaar or Voter ID accepted for trains & buses',
+        processing: 'Instant'
+      };
+    }
+
+    if (category === 'free') return {
+      type: 'Visa-Free', color: 'good',
+      required: 'No visa required',
+      duration: 'Up to 90 days',
+      validity: 'Valid passport',
+      cost: 'Free',
+      note: 'Citizens of SAARC nations may enjoy simplified entry',
+      processing: 'On arrival'
+    };
+
+    if (category === 'e-visa') return {
+      type: 'e-Visa Available', color: 'good',
+      required: 'Indian e-Tourist Visa (e-TV)',
+      duration: '30 / 90 / 180 days',
+      validity: 'Valid 6+ months from arrival',
+      cost: 'USD 10–80 (varies by nationality)',
+      note: 'Apply at indianvisaonline.gov.in — approval in 3–5 business days. No visa stamp needed.',
+      processing: '3–5 working days'
+    };
+
+    return {
+      type: 'Visa Required', color: 'warn',
+      required: 'Regular Tourist Visa (Sticker)',
+      duration: '30–180 days (variable)',
+      validity: 'Valid passport + bank statement',
+      cost: 'USD 25–100 (varies)',
+      note: 'Apply at nearest Indian Embassy / Consulate. Documents: passport photos, proof of accommodation, return ticket.',
+      processing: '5–15 working days'
+    };
+  }
+
+  async function runTravelPlanner() {
+    const origin = document.getElementById('tpOrigin').value.trim();
+    const siteKey = document.getElementById('tpDestSite').value;
+    const btn = document.getElementById('tpSearchBtn');
+    const btnText = document.getElementById('tpBtnText');
+
+    if (!origin) { alert('Please enter your city / location'); return; }
+    if (!siteKey) { alert('Please select a heritage site'); return; }
+
+    const site = SITES_MAP.find(s => s.key === siteKey);
+    const originCoords = findCityCoords(origin);
+
+    btn.disabled = true;
+    btnText.textContent = '⏳ Planning...';
+
+    await new Promise(r => setTimeout(r, 600));
+
+    const results = document.getElementById('tpResults');
+    const cards = document.getElementById('tpCards');
+    const visaBox = document.getElementById('tpVisaBox');
+    const noteEl = document.getElementById('tpNote');
+
+    results.style.display = 'block';
+
+    if (!originCoords) {
+      cards.innerHTML = `<div style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--text2)">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🔍</div>
+        <p style="margin-bottom:0.5rem">Couldn't find "<strong style="color:var(--text)">${origin}</strong>" in our database.</p>
+        <p style="font-size:0.82rem">Try a major city name, e.g. <em>London, UK</em> or <em>New York, USA</em></p>
+      </div>`;
+      visaBox.innerHTML = '';
+      noteEl.textContent = '';
+      btn.disabled = false; btnText.textContent = '🔍 Get Travel Plan';
+      return;
+    }
+
+    const distKm = Math.round(haversine(originCoords[0], originCoords[1], site.lat, site.lng));
+    const distMiles = Math.round(distKm * 0.621);
+    const isIndia = distKm < 3500;
+    const isDomestic = distKm < 2000 && (originCoords[0] > 8 && originCoords[0] < 37);
+
+    // Flight time (rough: ~800 km/h cruise + layover)
+    const flightHours = distKm < 500 ? (distKm / 300).toFixed(1) :
+      distKm < 3000 ? (distKm / 750 + 0.75).toFixed(1) :
+      (distKm / 850 + 2.5).toFixed(1);
+    const flightCost = distKm < 500 ? '₹3,000–8,000' :
+      distKm < 1500 ? '₹5,000–15,000' :
+      distKm < 5000 ? '$300–700' : '$600–1,400';
+    const nearestAirport = 'Netaji Subhas Chandra Bose Int\'l (CCU), ~15 km from central Kolkata';
+
+    // Train (only if India)
+    const trainCard = isDomestic ? `
+      <div class="tp-card">
+        <div class="tp-card-accent" style="background:linear-gradient(90deg,#22c55e,#16a34a)"></div>
+        <div class="tp-card-icon">🚂</div>
+        <div class="tp-card-mode">Train</div>
+        <div class="tp-card-km">${distKm.toLocaleString()} <span>km</span></div>
+        <div class="tp-card-time">~${Math.round(distKm/60)}–${Math.round(distKm/50)} hrs</div>
+        <div class="tp-card-details">
+          Indian Railways — book on IRCTC.co.in<br>
+          Nearest: <strong>Howrah / Sealdah / Shalimar</strong> stations<br>
+          Rajdhani / Duronto options available<br>
+          Cost: <strong>₹500–4,000</strong> (class dependent)
+        </div>
+      </div>` : '';
+
+    // Car (only if within 1500 km or domestic)
+    const carHours = Math.round(distKm / 55);
+    const carCard = distKm < 1500 ? `
+      <div class="tp-card">
+        <div class="tp-card-accent" style="background:linear-gradient(90deg,#f59e0b,#d97706)"></div>
+        <div class="tp-card-icon">🚗</div>
+        <div class="tp-card-mode">Road / Car</div>
+        <div class="tp-card-km">${distKm.toLocaleString()} <span>km</span></div>
+        <div class="tp-card-time">~${carHours} hrs driving</div>
+        <div class="tp-card-details">
+          NH 12 / NH 16 connect major Indian cities<br>
+          Taxi via OLA / Uber available from airport<br>
+          To ${site.name}: cabs ~₹300–600 from CCU airport<br>
+          Fuel cost approx <strong>₹${Math.round(distKm*7/10)*10}–${Math.round(distKm*9/10)*10}</strong>
+        </div>
+      </div>` : '';
+
+    cards.innerHTML = `
+      <div class="tp-card">
+        <div class="tp-card-accent" style="background:linear-gradient(90deg,#6366f1,#8b5cf6)"></div>
+        <div class="tp-card-icon">✈️</div>
+        <div class="tp-card-mode">Flight</div>
+        <div class="tp-card-km">${distKm.toLocaleString()} <span>km · ${distMiles.toLocaleString()} mi</span></div>
+        <div class="tp-card-time">~${flightHours} hrs flight time</div>
+        <div class="tp-card-details">
+          Airport: <strong>${nearestAirport}</strong><br>
+          Airlines: IndiGo, Air India, Vistara, Emirates, Singapore Air<br>
+          Est. fare: <strong>${flightCost}</strong> (economy, return)<br>
+          Best booked 4–8 weeks ahead
+        </div>
+      </div>
+      ${isDomestic ? trainCard : ''}
+      ${distKm < 1500 ? carCard : `
+      <div class="tp-card">
+        <div class="tp-card-accent" style="background:linear-gradient(90deg,#06b6d4,#0284c7)"></div>
+        <div class="tp-card-icon">🗺️</div>
+        <div class="tp-card-mode">Local Transport</div>
+        <div class="tp-card-km">Kolkata City</div>
+        <div class="tp-card-time">Once you land at CCU</div>
+        <div class="tp-card-details">
+          To <strong>${site.name}</strong> from airport:<br>
+          🚕 Prepaid taxi: ₹350–600 (~40 min)<br>
+          🚇 Metro: ₹20–30 (Airport–Esplanade line)<br>
+          🚌 AC Bus: ₹60–120<br>
+          🛺 App cabs (Ola/Uber): ₹250–500
+        </div>
+      </div>`}
+    `;
+
+    const visa = getVisaInfo(origin);
+    visaBox.innerHTML = `
+      <div class="tp-visa-title">📋 India Entry Requirements — ${visa.type}</div>
+      <div class="tp-visa-grid">
+        <div class="tp-visa-item"><span class="tp-visa-key">Visa Type</span><span class="tp-visa-val ${visa.color}">${visa.required}</span></div>
+        <div class="tp-visa-item"><span class="tp-visa-key">Duration of Stay</span><span class="tp-visa-val">${visa.duration}</span></div>
+        <div class="tp-visa-item"><span class="tp-visa-key">Validity Required</span><span class="tp-visa-val">${visa.validity}</span></div>
+        <div class="tp-visa-item"><span class="tp-visa-key">Approx. Cost</span><span class="tp-visa-val">${visa.cost}</span></div>
+        <div class="tp-visa-item"><span class="tp-visa-key">Processing Time</span><span class="tp-visa-val">${visa.processing}</span></div>
+        <div class="tp-visa-item"><span class="tp-visa-key">Note</span><span class="tp-visa-val" style="font-size:0.82rem;color:var(--text2)">${visa.note}</span></div>
+      </div>`;
+
+    noteEl.innerHTML = `⚠️ Distances are approximate (as-the-crow-flies). Travel times vary with route, layovers & season. Always verify visa requirements at <a href="https://indianvisaonline.gov.in" target="_blank" style="color:var(--gold)">indianvisaonline.gov.in</a> before travel.`;
+
+    btn.disabled = false;
+    btnText.textContent = '🔍 Get Travel Plan';
+    document.getElementById('travelPlanner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

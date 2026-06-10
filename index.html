@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KolkataLens — AI Heritage Experience</title>
+  <meta name="description" content="Discover Kolkata's living heritage through AI-powered stories, AR, and interactive maps. From Victoria Memorial to the last trams."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Kolkata<span>Lens</span></a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="explore.html">Explore AI</a></li>
+        <li><a href="map.html">Heritage Map</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="explore.html" class="btn-nav">Try AI Guide</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#features">Features</a>
+      <a href="explore.html">Explore AI</a>
+      <a href="map.html">Heritage Map</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-photos">
+        <div class="hero-photo hero-photo-left" style="background-image:url('photo/howrah_bridge.png')"></div>
+        <div class="hero-photo hero-photo-right" style="background-image:url('photo/victoria_memorial.jpeg')"></div>
+      </div>
+      <div class="hero-photo-overlay"></div>
+    </div>
+    <svg class="mandala" viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="180" fill="none" stroke="#f5c864" stroke-width="0.4"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#f5c864" stroke-width="0.4"/>
+      <circle cx="200" cy="200" r="120" fill="none" stroke="#f5c864" stroke-width="0.4"/>
+      <circle cx="200" cy="200" r="90" fill="none" stroke="#f5c864" stroke-width="0.4"/>
+      <circle cx="200" cy="200" r="60" fill="none" stroke="#f5c864" stroke-width="0.4"/>
+      <g stroke="#f5c864" stroke-width="0.4">
+        <line x1="200" y1="20" x2="200" y2="380"/>
+        <line x1="20" y1="200" x2="380" y2="200"/>
+        <line x1="73" y1="73" x2="327" y2="327"/>
+        <line x1="327" y1="73" x2="73" y2="327"/>
+        <line x1="137" y1="20" x2="263" y2="380"/>
+        <line x1="263" y1="20" x2="137" y2="380"/>
+        <line x1="20" y1="137" x2="380" y2="263"/>
+        <line x1="20" y1="263" x2="380" y2="137"/>
+      </g>
+      <polygon points="200,80 220,170 310,170 240,220 265,310 200,260 135,310 160,220 90,170 180,170" fill="none" stroke="#f5c864" stroke-width="0.4"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="badge" data-aos>
+        <span class="badge-dot"></span>
+        Kolkata Heritage Experience
+      </div>
+      <h1 data-aos data-aos-delay="100">
+        Kolkata's soul<br>comes <em>alive</em><br>through your lens
+      </h1>
+      <p class="hero-sub" data-aos data-aos-delay="200">
+        Point. Discover. Experience. KolkataLens uses generative AI and augmented reality to unlock the living stories behind every monument, tram track, adda gully, and cultural landmark in the City of Joy.
+      </p>
+      <div class="hero-actions" data-aos data-aos-delay="300">
+        <a href="explore.html" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1"/></svg>
+          Try the Demo
+        </a>
+        <a href="#monuments" class="btn-ghost">Explore Sites</a>
+      </div>
+
+      <div class="stats" data-aos data-aos-delay="400">
+        <div class="stat"><span class="stat-num">150+</span><span class="stat-label">Heritage Sites</span></div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">Languages</span></div>
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">AI Stories</span></div>
+        <div class="stat"><span class="stat-num">300+</span><span class="stat-label">Years of History</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="section-inner">
+      <p class="section-label">Core Features</p>
+      <h2 class="section-title">Where <em>Kolkata</em> meets intelligence</h2>
+      <p class="section-sub">Every feature is designed to deepen your connection with the City of Joy's incredible cultural heritage.</p>
+      <div class="features-grid">
+        <div class="feature" data-aos>
+          <div class="feature-icon">🏛️</div>
+          <h3>AR Overlay Stories</h3>
+          <p>Point your camera at any heritage site in Kolkata — from Victoria Memorial to Marble Palace — and watch AI narrate legends, history, and architecture in real time.</p>
+        </div>
+        <div class="feature" data-aos data-aos-delay="60">
+          <div class="feature-icon">🚃</div>
+          <h3>Tram Culture Explorer</h3>
+          <p>Ride along Kolkata's iconic 150-year-old tram routes virtually. Discover the stories of each stop — from Esplanade to Shyambazar — through immersive AI narration.</p>
+        </div>
+        <div class="feature" data-aos data-aos-delay="120">
+          <div class="feature-icon">🗣️</div>
+          <h3>Bengali & More</h3>
+          <p>Experience stories in Bengali, Hindi, English, Urdu, and Santali — authentic, culturally-tuned narrations that honour Kolkata's multilingual spirit.</p>
+        </div>
+        <div class="feature" data-aos data-aos-delay="180">
+          <div class="feature-icon">🗺️</div>
+          <h3>Kolkata Heritage Map</h3>
+          <p>Explore an interactive map of 150+ documented heritage sites — from North Kolkata's crumbling mansions to South Kolkata's colonial bungalows.</p>
+        </div>
+        <div class="feature" data-aos data-aos-delay="240">
+          <div class="feature-icon">☕</div>
+          <h3>Adda & Food Heritage</h3>
+          <p>Uncover the history of Kolkata's legendary coffeehouses, mishti doi shops, and adda culture — where intellectuals shaped modern Bengal's identity.</p>
+        </div>
+        <div class="feature" data-aos data-aos-delay="300">
+          <div class="feature-icon">🎙️</div>
+          <h3>AI Audio Guide</h3>
+          <p>Voice-first experience in Bengali and English — just ask questions and receive rich spoken answers about anything you see around you in Kolkata.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONUMENTS -->
+  <section class="monuments-section" id="monuments">
+    <div class="section-inner">
+      <p class="section-label">Featured Sites</p>
+      <h2 class="section-title">Begin your <em>Kolkata</em> journey</h2>
+      <p class="section-sub">Hundreds of stories are waiting across the City of Joy. Click any site to experience AI-powered heritage exploration.</p>
+      <div class="cards-grid">
+        <a href="explore.html?site=victoria" class="monument-card" data-aos>
+          <div class="card-img card-hampi">
+            <div class="card-emoji">🏛️</div>
+            <div class="card-overlay">Explore →</div>
+          </div>
+          <div class="card-body">
+            <h4>Victoria Memorial</h4>
+            <p class="card-loc">📍 Maidan, Kolkata</p>
+            <span class="card-tag">British Raj Era</span>
+          </div>
+        </a>
+        <a href="explore.html?site=howrah" class="monument-card" data-aos data-aos-delay="80">
+          <div class="card-img card-taj">
+            <div class="card-emoji">🌉</div>
+            <div class="card-overlay">Explore →</div>
+          </div>
+          <div class="card-body">
+            <h4>Howrah Bridge</h4>
+            <p class="card-loc">📍 Howrah, Kolkata</p>
+            <span class="card-tag">Engineering Marvel</span>
+          </div>
+        </a>
+        <a href="explore.html?site=marble_palace" class="monument-card" data-aos data-aos-delay="160">
+          <div class="card-img card-ajanta">
+            <div class="card-emoji">🏰</div>
+            <div class="card-overlay">Explore →</div>
+          </div>
+          <div class="card-body">
+            <h4>Marble Palace</h4>
+            <p class="card-loc">📍 North Kolkata</p>
+            <span class="card-tag">Zamindar Heritage</span>
+          </div>
+        </a>
+        <a href="explore.html?site=kalighat" class="monument-card" data-aos data-aos-delay="240">
+          <div class="card-img card-varanasi">
+            <div class="card-emoji">🛕</div>
+            <div class="card-overlay">Explore →</div>
+          </div>
+          <div class="card-body">
+            <h4>Kalighat Temple</h4>
+            <p class="card-loc">📍 Kalighat, Kolkata</p>
+            <span class="card-tag">Shakti Peetha</span>
+          </div>
+        </a>
+        <a href="explore.html?site=indian_coffee_house" class="monument-card" data-aos data-aos-delay="320">
+          <div class="card-img card-konark">
+            <div class="card-emoji">☕</div>
+            <div class="card-overlay">Explore →</div>
+          </div>
+          <div class="card-body">
+            <h4>Indian Coffee House</h4>
+            <p class="card-loc">📍 College Street, Kolkata</p>
+            <span class="card-tag">Intellectual Heritage</span>
+          </div>
+        </a>
+        <a href="explore.html?site=dakshineswar" class="monument-card" data-aos data-aos-delay="400">
+          <div class="card-img card-mysore">
+            <div class="card-emoji">⛩️</div>
+            <div class="card-overlay">Explore →</div>
+          </div>
+          <div class="card-body">
+            <h4>Dakshineswar Temple</h4>
+            <p class="card-loc">📍 Dakshineswar, Kolkata</p>
+            <span class="card-tag">Ramakrishna Legacy</span>
+          </div>
+        </a>
+        <a href="explore.html?site=college_street" class="monument-card" data-aos data-aos-delay="480">
+          <div class="card-img card-fatehpur">
+            <div class="card-emoji">📚</div>
+            <div class="card-overlay">Explore →</div>
+          </div>
+          <div class="card-body">
+            <h4>College Street</h4>
+            <p class="card-loc">📍 Central Kolkata</p>
+            <span class="card-tag">Book Culture</span>
+          </div>
+        </a>
+        <a href="explore.html?site=jorasanko" class="monument-card" data-aos data-aos-delay="560">
+          <div class="card-img card-khajuraho">
+            <div class="card-emoji">✍️</div>
+            <div class="card-overlay">Explore →</div>
+          </div>
+          <div class="card-body">
+            <h4>Jorasanko Thakurbari</h4>
+            <p class="card-loc">📍 North Kolkata</p>
+            <span class="card-tag">Tagore's Home</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-inner">
+      <p class="section-label">How It Works</p>
+      <h2 class="section-title">Three steps to <em>discovery</em></h2>
+      <p class="section-sub">Designed to be effortless — so Kolkata's history can speak for itself.</p>
+      <div class="steps">
+        <div class="step" data-aos>
+          <div class="step-num">01</div>
+          <div class="step-icon">📷</div>
+          <h3>Point your camera</h3>
+          <p>Aim at any monument, heritage building, or cultural site in Kolkata. KolkataLens instantly recognizes it using visual AI — no typing needed.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step" data-aos data-aos-delay="120">
+          <div class="step-num">02</div>
+          <div class="step-icon">🤖</div>
+          <h3>AI unlocks the story</h3>
+          <p>Generative AI weaves together Kolkata's history, mythology, architectural facts, and local legends into a rich, immersive narrative in Bengali or English.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step" data-aos data-aos-delay="240">
+          <div class="step-num">03</div>
+          <div class="step-icon">🌟</div>
+          <h3>Experience & explore</h3>
+          <p>Walk through AR overlays, switch languages, ask questions, or activate Time Travel mode to see the Kolkata of 200 years ago come alive around you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section class="lang-section">
+    <div class="lang-inner">
+      <div class="lang-text">
+        <p class="section-label">Language & Culture</p>
+        <h2 class="section-title">Every story in <em>your</em> tongue</h2>
+        <p class="section-sub">Kolkata speaks in many voices — Bengali, Hindi, Urdu, English, and more. KolkataLens honours every one with authentic narrations.</p>
+        <div class="lang-tags">
+          <span class="lang-tag active">বাংলা</span>
+          <span class="lang-tag active">English</span>
+          <span class="lang-tag">हिन्दी</span>
+          <span class="lang-tag">اردو</span>
+          <span class="lang-tag">ᱥᱟᱱᱛᱟᱲᱤ</span>
+        </div>
+      </div>
+      <div class="phone-mock">
+        <div class="phone-header">
+          <div class="phone-avatar">🏛️</div>
+          <div>
+            <div class="phone-name">KolkataLens AI Guide</div>
+            <div class="phone-status">● Live at Victoria Memorial</div>
+          </div>
+        </div>
+        <div class="bubble bubble-user">Tell me about this place</div>
+        <div class="bubble bubble-ai">You're standing before the Victoria Memorial — a magnificent white marble palace built between 1906 and 1921. Designed by William Emerson, it was a tribute to Queen Victoria but today it stands as a proud symbol of Kolkata's colonial past and artistic soul...</div>
+        <div class="bubble bubble-user">বাংলায় বলুন 🙏</div>
+        <div class="bubble bubble-ai">আপনি ভিক্টোরিয়া মেমোরিয়ালের সামনে দাঁড়িয়ে আছেন — এই মার্বেল প্রাসাদটি ১৯০৬ থেকে ১৯২১ সালের মধ্যে নির্মিত। উইলিয়াম এমার্সনের নকশায় তৈরি এই স্থাপত্য রানি ভিক্টোরিয়াকে শ্রদ্ধা জানাতে তৈরি হয়েছিল...</div>
+        <div class="typing-indicator"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-content">
+      <h2>Kolkata is not just a city.<br><em>It's a living museum.</em></h2>
+      <p>Join explorers rediscovering Kolkata's heritage with KolkataLens — the City of Joy, one story at a time.</p>
+      <div class="cta-actions">
+        <a href="explore.html" class="btn-primary btn-large">
+          🚀 Start Exploring Kolkata
+        </a>
+        <a href="explore.html" class="btn-ghost btn-large">View AI Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">Kolkata<span>Lens</span></div>
+      <p class="footer-tagline">Bringing Kolkata's heritage alive through AI & AR</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore AI</a>
+        <a href="map.html">Heritage Map</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="ar.html">AR Demo</a>
+        <a href="about.html">About</a>
+      </div>
+      <p class="footer-copy">Built with ❤️ for the City of Joy · Smart Tourism & Heritage Technology · Tradition Hacks 2026</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

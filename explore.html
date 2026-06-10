@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore — KolkataLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/explore.css"/>
+  <style>
+    /* Language search dropdown */
+    .lang-search-wrap { position:relative; }
+    .lang-search-input {
+      background: var(--bg3); border: 0.5px solid var(--border);
+      color: var(--text); padding: 0.4rem 0.75rem; border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      width: 180px; outline: none; cursor: pointer;
+    }
+    .lang-search-input:focus { border-color: var(--gold); }
+    .lang-dropdown {
+      display: none; position: absolute; top: calc(100% + 4px); left: 0;
+      background: #1a1005; border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); z-index: 999;
+      max-height: 220px; overflow-y: auto; width: 220px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    .lang-dropdown.open { display: block; }
+    .lang-option {
+      padding: 0.45rem 0.85rem; font-size: 0.82rem; cursor: pointer;
+      color: var(--text2); transition: background 0.15s;
+    }
+    .lang-option:hover, .lang-option.selected { background: rgba(245,200,100,0.1); color: var(--gold); }
+    /* Story bullets */
+    .story-point {
+      display: flex; gap: 0.75rem; align-items: flex-start;
+      padding: 0.7rem 0; border-bottom: 0.5px solid rgba(245,200,100,0.08);
+    }
+    .story-point:last-child { border-bottom: none; }
+    .story-bullet {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(245,200,100,0.15); border: 1px solid rgba(245,200,100,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; color: var(--gold); font-weight: 600; margin-top:2px;
+    }
+    .story-point-text { font-size: 0.9rem; color: var(--text2); line-height: 1.65; }
+    .story-point-text strong { color: var(--text); }
+    /* TTS toggle */
+    .tts-toggle {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: transparent; border: 0.5px solid var(--border);
+      color: var(--text2); padding: 0.4rem 0.85rem; border-radius: 100px;
+      cursor: pointer; font-size: 0.82rem; font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .tts-toggle.on { border-color: var(--gold); color: var(--gold); background: rgba(245,200,100,0.08); }
+    .tts-toggle .tts-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--text3); transition: background 0.2s;
+    }
+    .tts-toggle.on .tts-dot { background: var(--gold); }
+    /* Community submit */
+    .community-section {
+      margin-top: 3rem; background: var(--bg2); border: 0.5px solid var(--border);
+      border-radius: var(--radius); padding: 2rem;
+    }
+    .community-section h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem;
+    }
+    .community-section h2 em { font-style: italic; color: var(--gold); }
+    .community-section p { color: var(--text2); font-size: 0.9rem; margin-bottom: 1.5rem; font-weight:300; }
+    .submit-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-form .full { grid-column: 1/-1; }
+    .form-group label { display: block; font-size: 0.78rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: var(--bg3); border: 0.5px solid var(--border);
+      color: var(--text); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; outline: none;
+      box-sizing: border-box; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select option { background: #1a1005; }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .submit-success {
+      display: none; text-align: center; padding: 1.5rem;
+      color: #4ade80; font-size: 1rem;
+    }
+    .community-entries { margin-top: 1.5rem; }
+    .entry-card {
+      background: var(--bg3); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 0.75rem;
+    }
+    .entry-card-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .entry-card-loc { font-size: 0.78rem; color: var(--text3); margin-bottom: 0.5rem; }
+    .entry-card-desc { font-size: 0.83rem; color: var(--text2); line-height: 1.55; }
+    .entry-card-by { font-size: 0.75rem; color: var(--text3); margin-top: 0.5rem; }
+    @media (max-width: 600px) { .submit-form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Kolkata<span>Lens</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#monuments">Sites</a></li>
+        <li><a href="map.html">Heritage Map</a></li>
+        <li><a href="explore.html" style="color:var(--gold)">Try Demo</a></li>
+      </ul>
+      <a href="index.html" class="btn-nav">← Home</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#monuments">Sites</a>
+      <a href="index.html">Home</a>
+    </div>
+  </nav>
+
+  <main class="explore-page">
+    <div class="explore-header">
+      <h1>Explore <em>Kolkata Heritage</em></h1>
+      <p>Select a Kolkata site, choose a storytelling mode, and let AI unlock its living history — in any language of the world.</p>
+    </div>
+
+    <div class="explore-layout">
+      <!-- SITE SELECTOR -->
+      <aside>
+        <p class="section-label" style="margin-bottom:0.75rem">Choose a Kolkata site</p>
+        <div class="site-selector" id="siteSelector">
+          <button class="site-btn active" data-site="victoria">
+            <span class="site-emoji">🏛️</span>
+            <span class="site-info"><span class="site-name">Victoria Memorial</span><span class="site-region">Maidan</span></span>
+          </button>
+          <button class="site-btn" data-site="howrah">
+            <span class="site-emoji">🌉</span>
+            <span class="site-info"><span class="site-name">Howrah Bridge</span><span class="site-region">Howrah</span></span>
+          </button>
+          <button class="site-btn" data-site="marble_palace">
+            <span class="site-emoji">🏰</span>
+            <span class="site-info"><span class="site-name">Marble Palace</span><span class="site-region">North Kolkata</span></span>
+          </button>
+          <button class="site-btn" data-site="kalighat">
+            <span class="site-emoji">🛕</span>
+            <span class="site-info"><span class="site-name">Kalighat Temple</span><span class="site-region">Kalighat</span></span>
+          </button>
+          <button class="site-btn" data-site="indian_coffee_house">
+            <span class="site-emoji">☕</span>
+            <span class="site-info"><span class="site-name">Indian Coffee House</span><span class="site-region">College Street</span></span>
+          </button>
+          <button class="site-btn" data-site="dakshineswar">
+            <span class="site-emoji">⛩️</span>
+            <span class="site-info"><span class="site-name">Dakshineswar Temple</span><span class="site-region">North Kolkata</span></span>
+          </button>
+          <button class="site-btn" data-site="college_street">
+            <span class="site-emoji">📚</span>
+            <span class="site-info"><span class="site-name">College Street</span><span class="site-region">Central Kolkata</span></span>
+          </button>
+          <button class="site-btn" data-site="jorasanko">
+            <span class="site-emoji">✍️</span>
+            <span class="site-info"><span class="site-name">Jorasanko Thakurbari</span><span class="site-region">North Kolkata</span></span>
+          </button>
+          <button class="site-btn" data-site="st_pauls">
+            <span class="site-emoji">⛪</span>
+            <span class="site-info"><span class="site-name">St. Paul's Cathedral</span><span class="site-region">Cathedral Road</span></span>
+          </button>
+          <button class="site-btn" data-site="park_street">
+            <span class="site-emoji">🎭</span>
+            <span class="site-info"><span class="site-name">Park Street</span><span class="site-region">Central Kolkata</span></span>
+          </button>
+          <button class="site-btn" data-site="tram">
+            <span class="site-emoji">🚃</span>
+            <span class="site-info"><span class="site-name">Kolkata Trams</span><span class="site-region">Various Routes</span></span>
+          </button>
+          <button class="site-btn" data-site="kumartuli">
+            <span class="site-emoji">🎨</span>
+            <span class="site-info"><span class="site-name">Kumartuli</span><span class="site-region">North Kolkata</span></span>
+          </button>
+        </div>
+
+        <!-- ASK ANYTHING BOX -->
+        <div class="ask-box" style="margin-top:1.5rem">
+          <p class="section-label" style="margin-bottom:0.75rem">Ask anything about Kolkata</p>
+          <div class="ask-input-wrap">
+            <textarea id="customQuestion" placeholder="e.g. What happened here during the Bengal Partition?" rows="3"></textarea>
+            <button class="generate-btn" id="askBtn" style="width:100%;justify-content:center;margin-top:0.5rem">
+              ✨ Ask AI
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- STORY PANEL -->
+      <section class="story-panel">
+        <div class="story-header">
+          <span class="story-site-icon" id="storyIcon">🏛️</span>
+          <div>
+            <div class="story-site-name" id="storySiteName">Victoria Memorial</div>
+            <div class="story-site-loc" id="storySiteLoc">📍 Maidan, Kolkata · British Raj Era</div>
+          </div>
+          <div class="story-mode-tabs">
+            <button class="mode-tab active" data-mode="history">📜 History</button>
+            <button class="mode-tab" data-mode="mythology">🔱 Mythology</button>
+            <button class="mode-tab" data-mode="architecture">🏗️ Architecture</button>
+            <button class="mode-tab" data-mode="timetravel">⏳ Time Travel</button>
+            <button class="mode-tab" data-mode="guide">🎙️ Tour Guide</button>
+          </div>
+        </div>
+
+        <div class="story-controls">
+          <span style="font-size:0.85rem;color:var(--text2)">Language:</span>
+          <!-- World language search -->
+          <div class="lang-search-wrap">
+            <input type="text" class="lang-search-input" id="langSearchInput" placeholder="🔍 Search language..." autocomplete="off" readonly/>
+            <div class="lang-dropdown" id="langDropdown"></div>
+          </div>
+          <button class="generate-btn" id="generateBtn">
+            <span id="btnIcon">✨</span>
+            <span id="btnText">Generate Story</span>
+          </button>
+        </div>
+
+        <div style="display:none">
+          <input type="password" id="apiKeyInput"/>
+          <button id="saveKeyBtn"></button>
+        </div>
+
+        <div class="story-body" id="storyBody">
+          <div class="story-placeholder">
+            <div class="big-emoji">🏛️</div>
+            <p>Select a Kolkata site and click <strong style="color:var(--gold)">Generate Story</strong> to unlock AI-powered heritage narratives.</p>
+          </div>
+        </div>
+
+        <div class="story-footer" id="storyFooter" style="display:none">
+          <button class="action-btn" id="copyBtn">📋 Copy</button>
+          <button class="tts-toggle" id="listenBtn">
+            <span class="tts-dot"></span>
+            <span id="listenLabel">Listen</span>
+          </button>
+          <button class="action-btn" id="shareBtn">🔗 Share</button>
+          <button class="action-btn" id="regenerateBtn">🔄 Regenerate</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- FACTS STRIP -->
+    <div class="facts-strip" id="factsStrip" style="display:none">
+      <p class="section-label" style="margin-bottom:1rem">Quick facts</p>
+      <div class="facts-grid" id="factsGrid"></div>
+    </div>
+
+    <!-- COMMUNITY SUBMIT SECTION -->
+    <div class="community-section" id="communitySection">
+      <p class="section-label" style="margin-bottom:0.4rem">Community Contributions</p>
+      <h2>Add a Heritage <em>Site</em></h2>
+      <p>Know a hidden gem, forgotten monument, or local heritage spot in Kolkata? Share it with the community — and help us build the most complete heritage map of the City of Joy.</p>
+
+      <form id="submitForm" onsubmit="return false;">
+        <div class="submit-form">
+          <div class="form-group">
+            <label>Site Name *</label>
+            <input type="text" id="siteName" placeholder="e.g. Pareshnath Temple" required/>
+          </div>
+          <div class="form-group">
+            <label>Location / Neighbourhood *</label>
+            <input type="text" id="siteLoc" placeholder="e.g. Shyambazar, North Kolkata" required/>
+          </div>
+          <div class="form-group">
+            <label>Heritage Category</label>
+            <select id="siteCat">
+              <option value="temple">Temple / Religious Site</option>
+              <option value="colonial">Colonial / British Era</option>
+              <option value="culture">Cultural / Intellectual</option>
+              <option value="architecture">Architecture / Monument</option>
+              <option value="nature">Nature / Park / River</option>
+              <option value="market">Market / Bazaar</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Approximate Age / Era</label>
+            <input type="text" id="siteEra" placeholder="e.g. 19th century, Mughal era"/>
+          </div>
+          <div class="form-group full">
+            <label>Why is it heritage-worthy? *</label>
+            <textarea id="siteDesc" placeholder="Tell us the story, significance, unique features, or local legends about this place..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Your Name (optional)</label>
+            <input type="text" id="submitterName" placeholder="e.g. Ananya Chatterjee"/>
+          </div>
+          <div class="form-group">
+            <label>Your Email (optional)</label>
+            <input type="email" id="submitterEmail" placeholder="for follow-up only"/>
+          </div>
+        </div>
+        <button class="generate-btn" style="margin-top:1.25rem" onclick="submitSite()">
+          🏛️ Submit Heritage Site
+        </button>
+        <div class="submit-success" id="submitSuccess">
+          ✅ Thank you! Your heritage site has been submitted for review. We'll add it to the map soon!
+        </div>
+      </form>
+
+      <div class="community-entries" id="communityEntries">
+        <p class="section-label" style="margin-bottom:0.75rem; margin-top:1.5rem">Community Submitted Sites</p>
+        <div id="entriesList"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/explore.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+  // ── WORLD LANGUAGES ──────────────────────────────────────────────────────────
+  const WORLD_LANGUAGES = [
+    { code:'en', name:'English', native:'English', flag:'🇬🇧' },
+    { code:'bn', name:'Bengali', native:'বাংলা', flag:'🇧🇩' },
+    { code:'hi', name:'Hindi', native:'हिन्दी', flag:'🇮🇳' },
+    { code:'ur', name:'Urdu', native:'اردو', flag:'🇵🇰' },
+    { code:'ta', name:'Tamil', native:'தமிழ்', flag:'🇮🇳' },
+    { code:'te', name:'Telugu', native:'తెలుగు', flag:'🇮🇳' },
+    { code:'mr', name:'Marathi', native:'मराठी', flag:'🇮🇳' },
+    { code:'gu', name:'Gujarati', native:'ગુજરાતી', flag:'🇮🇳' },
+    { code:'kn', name:'Kannada', native:'ಕನ್ನಡ', flag:'🇮🇳' },
+    { code:'ml', name:'Malayalam', native:'മലയാളം', flag:'🇮🇳' },
+    { code:'pa', name:'Punjabi', native:'ਪੰਜਾਬੀ', flag:'🇮🇳' },
+    { code:'or', name:'Odia', native:'ଓଡ଼ିଆ', flag:'🇮🇳' },
+    { code:'as', name:'Assamese', native:'অসমীয়া', flag:'🇮🇳' },
+    { code:'sa', name:'Sanskrit', native:'संस्कृतम्', flag:'🇮🇳' },
+    { code:'zh', name:'Chinese (Mandarin)', native:'中文', flag:'🇨🇳' },
+    { code:'ja', name:'Japanese', native:'日本語', flag:'🇯🇵' },
+    { code:'ko', name:'Korean', native:'한국어', flag:'🇰🇷' },
+    { code:'ar', name:'Arabic', native:'العربية', flag:'🇸🇦' },
+    { code:'fr', name:'French', native:'Français', flag:'🇫🇷' },
+    { code:'de', name:'German', native:'Deutsch', flag:'🇩🇪' },
+    { code:'es', name:'Spanish', native:'Español', flag:'🇪🇸' },
+    { code:'pt', name:'Portuguese', native:'Português', flag:'🇵🇹' },
+    { code:'ru', name:'Russian', native:'Русский', flag:'🇷🇺' },
+    { code:'it', name:'Italian', native:'Italiano', flag:'🇮🇹' },
+    { code:'nl', name:'Dutch', native:'Nederlands', flag:'🇳🇱' },
+    { code:'tr', name:'Turkish', native:'Türkçe', flag:'🇹🇷' },
+    { code:'vi', name:'Vietnamese', native:'Tiếng Việt', flag:'🇻🇳' },
+    { code:'th', name:'Thai', native:'ภาษาไทย', flag:'🇹🇭' },
+    { code:'id', name:'Indonesian', native:'Bahasa Indonesia', flag:'🇮🇩' },
+    { code:'ms', name:'Malay', native:'Bahasa Melayu', flag:'🇲🇾' },
+    { code:'sw', name:'Swahili', native:'Kiswahili', flag:'🇰🇪' },
+    { code:'pl', name:'Polish', native:'Polski', flag:'🇵🇱' },
+    { code:'uk', name:'Ukrainian', native:'Українська', flag:'🇺🇦' },
+    { code:'ro', name:'Romanian', native:'Română', flag:'🇷🇴' },
+    { code:'cs', name:'Czech', native:'Čeština', flag:'🇨🇿' },
+    { code:'he', name:'Hebrew', native:'עברית', flag:'🇮🇱' },
+    { code:'fa', name:'Persian (Farsi)', native:'فارسی', flag:'🇮🇷' },
+    { code:'ne', name:'Nepali', native:'नेपाली', flag:'🇳🇵' },
+    { code:'si', name:'Sinhala', native:'සිංහල', flag:'🇱🇰' },
+    { code:'my', name:'Burmese', native:'မြန်မာဘာသာ', flag:'🇲🇲' },
+  ];
+
+  let selectedLang = WORLD_LANGUAGES[0];
+  let ttsOn = false;
+  let currentUtterance = null;
+
+  const langInput = document.getElementById('langSearchInput');
+  const langDropdown = document.getElementById('langDropdown');
+
+  function renderDropdown(filter = '') {
+    const filtered = WORLD_LANGUAGES.filter(l =>
+      l.name.toLowerCase().includes(filter.toLowerCase()) ||
+      l.native.toLowerCase().includes(filter.toLowerCase())
+    );
+    langDropdown.innerHTML = filtered.map(l => `
+      <div class="lang-option ${l.code === selectedLang.code ? 'selected' : ''}"
+           data-code="${l.code}">
+        ${l.flag} ${l.name} <span style="color:var(--text3);font-size:0.78rem">${l.native}</span>
+      </div>
+    `).join('') || '<div class="lang-option" style="color:var(--text3)">No matches</div>';
+
+    langDropdown.querySelectorAll('.lang-option[data-code]').forEach(el => {
+      el.addEventListener('click', () => {
+        selectedLang = WORLD_LANGUAGES.find(l => l.code === el.dataset.code);
+        langInput.value = `${selectedLang.flag} ${selectedLang.name}`;
+        langInput.readOnly = true;
+        langDropdown.classList.remove('open');
+      });
+    });
+  }
+
+  langInput.addEventListener('click', () => {
+    langInput.readOnly = false;
+    langInput.value = '';
+    langDropdown.classList.toggle('open');
+    renderDropdown('');
+  });
+  langInput.addEventListener('input', () => {
+    langDropdown.classList.add('open');
+    renderDropdown(langInput.value);
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.lang-search-wrap')) {
+      langDropdown.classList.remove('open');
+      langInput.value = `${selectedLang.flag} ${selectedLang.name}`;
+      langInput.readOnly = true;
+    }
+  });
+
+  // Init
+  renderDropdown();
+  langInput.value = `${selectedLang.flag} ${selectedLang.name}`;
+
+  // Override getSelectedLanguage for explore.js
+  window.getSelectedLanguage = () => selectedLang.name;
+
+  // ── TTS TOGGLE ────────────────────────────────────────────────────────────────
+  const listenBtn = document.getElementById('listenBtn');
+  listenBtn.addEventListener('click', () => {
+    ttsOn = !ttsOn;
+    listenBtn.classList.toggle('on', ttsOn);
+    document.getElementById('listenLabel').textContent = ttsOn ? 'Listening...' : 'Listen';
+
+    if (!ttsOn) {
+      window.speechSynthesis.cancel();
+      return;
+    }
+    const story = window.currentStory || '';
+    if (!story || !window.speechSynthesis) { ttsOn = false; listenBtn.classList.remove('on'); return; }
+
+    window.speechSynthesis.cancel();
+    const clean = story.replace(/\*\*(.*?)\*\*/g, '$1').replace(/•/g, '');
+    const utt = new SpeechSynthesisUtterance(clean);
+    utt.rate = 0.92; utt.pitch = 1; utt.volume = 1;
+
+    // Pick voice matching language
+    const voices = window.speechSynthesis.getVoices();
+    const code = selectedLang.code;
+    const voice = voices.find(v => v.lang.startsWith(code))
+      || voices.find(v => v.lang.startsWith('en-IN'))
+      || voices.find(v => v.lang.startsWith('en'));
+    if (voice) utt.voice = voice;
+    utt.lang = code + '-IN';
+
+    utt.onend = () => { ttsOn = false; listenBtn.classList.remove('on'); document.getElementById('listenLabel').textContent = 'Listen'; };
+    window.speechSynthesis.speak(utt);
+    currentUtterance = utt;
+  });
+
+  // ── COMMUNITY SUBMIT ─────────────────────────────────────────────────────────
+  let communityEntries = JSON.parse(localStorage.getItem('kl_community') || '[]');
+
+  function renderEntries() {
+    const el = document.getElementById('entriesList');
+    if (communityEntries.length === 0) {
+      el.innerHTML = '<p style="color:var(--text3);font-size:0.85rem">No community submissions yet. Be the first to add a hidden gem!</p>';
+      return;
+    }
+    el.innerHTML = communityEntries.slice().reverse().map(e => `
+      <div class="entry-card">
+        <div class="entry-card-name">${e.icon} ${e.name}</div>
+        <div class="entry-card-loc">📍 ${e.loc} · <span style="color:var(--gold)">${e.cat}</span></div>
+        <div class="entry-card-desc">${e.desc}</div>
+        ${e.era ? `<div class="entry-card-by">🕰️ ${e.era}</div>` : ''}
+        ${e.by ? `<div class="entry-card-by">Submitted by ${e.by}</div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  const CAT_ICONS = { temple:'🛕', colonial:'🏛️', culture:'🎭', architecture:'🏗️', nature:'🌿', market:'🏪', other:'📍' };
+
+  window.submitSite = function() {
+    const name = document.getElementById('siteName').value.trim();
+    const loc = document.getElementById('siteLoc').value.trim();
+    const desc = document.getElementById('siteDesc').value.trim();
+    if (!name || !loc || !desc) { alert('Please fill in the required fields (Site Name, Location, and Description).'); return; }
+
+    const cat = document.getElementById('siteCat').value;
+    const era = document.getElementById('siteEra').value.trim();
+    const by = document.getElementById('submitterName').value.trim();
+
+    communityEntries.push({ name, loc, desc, cat, era, by, icon: CAT_ICONS[cat] || '📍', ts: Date.now() });
+    localStorage.setItem('kl_community', JSON.stringify(communityEntries));
+
+    document.getElementById('submitSuccess').style.display = 'block';
+    document.getElementById('submitForm').reset();
+    langInput.value = `${selectedLang.flag} ${selectedLang.name}`;
+    setTimeout(() => document.getElementById('submitSuccess').style.display = 'none', 4000);
+    renderEntries();
+  };
+
+  renderEntries();
+  </script>
+</body>
+</html>
